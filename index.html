@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-xBMKYuxPuwVHLhGauXSf4MzovGqwacHUGPPyi5D/sC8='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-Ol0ZiJEWB9sn/H0K60DmSW2bUAKvkLcbgATSgE9opZE='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Haven. Three private villas.">
 <title>Haven · Private Villas</title>
@@ -121,7 +121,8 @@ body,.hero,.villas{background:#fff}
 .stay-search :focus-visible,.explore:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .stay-search #book{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:8px 15px;border:0;border-radius:10px;background:#343d31;color:#fffaf0;white-space:nowrap}
 .stay-search #book:hover{background:#495640}
-.explore{color:#fff8e9;background:#222a23db;padding:10px 16px;border-radius:100px;text-decoration:none}
+.explore{display:inline-flex;align-items:center;color:#fff;background:#ffffff20;border:1px solid #ffffffb8;padding:10px 18px;border-radius:100px;text-decoration:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .25s ease,transform .25s ease}
+.explore:hover,.explore:focus-visible{background:#ffffff42;transform:translateY(-2px)}
 .explore span{margin-inline-start:7px}
 #search-result:empty{display:none}
 .villa-card[hidden]{display:none}
@@ -241,6 +242,7 @@ body,.hero,.villas{background:#fff}
 #stay-filters .stay-search{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
 #stay-filters #villa-filter,#stay-filters #book{grid-column:1/-1}
 .stay-grid{grid-template-columns:minmax(0,1fr)}
+#stay-properties{margin-top:0}
 .stay-property{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.5vw,32px)}
 .stay-property img{height:100%;min-height:145px;max-height:220px;aspect-ratio:1.55}
 .stay-property-content{min-width:0;padding:8px 8px 8px 0}
@@ -258,6 +260,7 @@ body,.hero,.villas{background:#fff}
 #clear-amenities:disabled{opacity:.55;cursor:default}
 
 .stay-preview-note{display:block;margin-top:16px}
+.stay-intro{margin:18px 0 0;padding:16px 0;border-top:1px solid #55555521;font-size:15px;line-height:1.55;letter-spacing:0;color:#333}
 .stay-property{position:relative;isolation:isolate;display:flex;align-items:end;min-height:clamp(220px,25vw,320px);overflow:hidden;padding:clamp(18px,3vw,30px);color:#fff8e9;box-shadow:0 12px 28px #141a1720}
 .stay-property > :is(img,video){position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:cover;border-radius:0}
 .stay-property::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(15deg,#101710cc,transparent 72%);pointer-events:none}
@@ -454,8 +457,8 @@ body :is(h2,h3){letter-spacing:.045em}
 .escape-action:hover,.explore:hover{transform:translateY(-2px);box-shadow:0 6px 15px #19221e22}
 }
 .header-left,.contact-buttons{display:flex;align-items:center}
-.header-left{gap:12px;justify-self:start}.contact-buttons button{display:grid;place-items:center;width:32px;min-height:36px;padding:0;color:white;opacity:1;cursor:default}
-@media(max-width:720px){.site-header{grid-template-columns:1fr}.site-header nav{grid-row:2;justify-self:center}}
+.header-left{gap:12px;justify-self:start}.site-header>.contact-buttons{justify-self:end}.contact-buttons button,.contact-buttons a{display:grid;place-items:center;width:32px;min-height:36px;padding:0;color:white;opacity:1;cursor:default}
+@media(max-width:720px){.site-header{grid-template-columns:1fr}.site-header nav{grid-row:2;justify-self:center}.site-header>.contact-buttons{grid-row:1;justify-self:end}}
 body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
   font-family:'Haven Collection',sans-serif;
   font-weight:300;
@@ -489,32 +492,152 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
 #haven-checkout{background:white;color:#293228;min-height:100vh;padding:clamp(22px,5vw,72px);font:16px/1.5 system-ui,sans-serif}.co-panel{border:1px solid #dbded5;border-radius:18px;padding:26px}.co-card{background:#30382e;color:white;border-radius:14px;padding:24px;max-width:310px}.guest-info>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rq-steps .guest-info label{border:0;padding:0}.guest-info input,.guest-info select{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #b9bfb6;border-radius:8px;background:white;color:#293228;font:inherit}.guest-info button{margin-top:16px}@media(max-width:520px){.guest-info>div{grid-template-columns:1fr}} 
 #home-filters{width:92%;padding:clamp(12px,1.6vw,18px)}
 #home-filters #month{font-size:clamp(18px,1.7vw,23px)}
+#stay-calendar #calendar-title{font-size:clamp(19px,2vw,24px);line-height:1.15;letter-spacing:.07em}
+#stay-calendar #month{font-size:clamp(17px,1.7vw,21px);line-height:1.15;letter-spacing:.06em}
 #home-filters .days button{max-width:36px}
 @media(min-width:821px){#home-filters{justify-self:end;position:relative;left:clamp(6px,1vw,14px)}}
 @media(max-width:820px){#home-filters{justify-self:center}}
 @media(hover:hover) and (pointer:fine){#villa-carousel .villa-card a::after{display:none}#villa-carousel .villa-card{cursor:pointer}}.property-gallery .enlarge{display:block;width:100%;padding:0;border:0;border-radius:18px;background:none;cursor:zoom-in}
-#photo-view{background:white;color:#272a26;border:0;border-radius:16px;padding:14px;width:min(94vw,1100px);max-height:96dvh}
-#photo-view::backdrop{background:#111a}
-#photo-view img{display:block;width:100%;height:min(72dvh,760px);object-fit:contain;touch-action:pan-y pinch-zoom}
-#photo-view footer{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center}
-#photo-view button{min-width:44px;min-height:44px;border:0;border-radius:24px;background:#f2f2ef;color:inherit;cursor:pointer;font:inherit}
-#photo-view .dismiss{display:block;margin:0 0 8px auto;padding-inline:16px}
+#photo-view{background:transparent;color:#fff;border:0;border-radius:0;padding:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;box-shadow:none;overflow:hidden}
+#photo-view[open]{display:grid;grid-template-rows:1fr auto;place-items:center}
+#photo-view::backdrop{background:#17201b66;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#photo-view img{display:block;width:min(90vw,1400px);height:min(82dvh,900px);max-height:calc(100dvh - 100px);object-fit:contain;touch-action:pan-y pinch-zoom;align-self:end}
+#photo-view footer{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;width:100%;min-height:70px;text-transform:none;letter-spacing:normal}
+#photo-view footer p{margin:0;min-width:110px;font-size:14px}
+#photo-view button{min-width:44px;min-height:44px;border:1px solid #fff7;border-radius:50%;background:#1118;color:#fff;cursor:pointer;font:inherit;text-decoration:none}
+#photo-view .dismiss{position:fixed;top:max(18px,env(safe-area-inset-top));right:max(22px,env(safe-area-inset-right));z-index:2;width:44px;height:44px;overflow:hidden;font-size:0}
+#photo-view .dismiss::before,#photo-view .dismiss::after{content:'';position:absolute;left:11px;top:21px;width:20px;height:1.5px;background:#fff;transform:rotate(45deg)}
+#photo-view .dismiss::after{transform:rotate(-45deg)}
+
+.haven-footer{position:relative;background:#fff;color:#111;min-height:clamp(260px,25vw,390px);display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(300px,28%);align-items:end;gap:clamp(18px,2.4vw,36px);padding:36px clamp(24px,6vw,100px) 45px;text-transform:none;letter-spacing:normal}
+.haven-footer .footer-mark{font:300 clamp(75px,13vw,220px)/.8 'Haven Collection',sans-serif;letter-spacing:.045em;white-space:nowrap;margin:0}
+.haven-footer .footer-actions{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding-bottom:4px;min-width:0}
+.haven-footer .footer-actions>a{font:300 clamp(17px,1.75vw,26px)/1.25 Arial,sans-serif;text-decoration:none;color:#111;white-space:nowrap;letter-spacing:-.02em}
+.haven-footer .footer-actions a:hover,.haven-footer .footer-actions a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+.haven-footer .footer-social{display:flex;flex-direction:column;gap:12px;align-self:end;margin-bottom:8px}
+.haven-footer .footer-social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#111;color:#fff}
+.haven-footer .footer-social svg{width:21px;height:21px}
+.haven-footer .footer-small{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:28px;white-space:nowrap;font:12px Arial,sans-serif;color:#777}
+.haven-footer .footer-contact-row{display:flex;gap:26px}.haven-footer .footer-contact-row a{font:300 clamp(17px,1.75vw,26px)/1.25 Arial,sans-serif;text-decoration:none;color:#111;white-space:nowrap;letter-spacing:-.02em}.haven-footer .footer-contact-row a:hover{text-decoration:underline;text-underline-offset:5px}.haven-footer .footer-small button{border:0;background:none;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+@media(max-width:850px){.haven-footer{grid-template-columns:minmax(0,1fr) 42px;gap:22px;min-height:330px;padding-bottom:55px}.haven-footer .footer-mark{font-size:clamp(65px,17vw,160px)}.haven-footer .footer-social{grid-column:2;grid-row:1}.haven-footer .footer-actions{grid-column:1/-1;grid-row:2}.haven-footer .footer-actions>a{white-space:normal}}
+@media(max-width:480px){.haven-footer .footer-mark{font-size:17vw}.haven-footer .footer-actions>a{font-size:17px}}
+.haven-chat{width:72px;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom))}
+.haven-chat .chat-reopen{display:grid;place-items:center;width:68px;height:68px;min-height:0;margin:0;padding:7px;border:1px solid #fff9;border-radius:50%;background:#ffffff73;box-shadow:inset 0 1px 0 #fff9,0 8px 26px #15211d35;backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%);cursor:pointer;transition:transform .3s ease,background .3s ease}
+.haven-chat .chat-reopen:hover,.haven-chat .chat-reopen:focus-visible{transform:translateY(-3px);background:#ffffffa8}
+.haven-chat .chat-reopen img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.haven-chat{width:72px;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));color:#202a25}
+.haven-chat[open]{width:min(310px,calc(100vw - 36px))}
+.haven-chat summary{list-style:none;display:grid;place-items:center;min-height:64px;width:64px;margin-left:auto;border:1px solid #fff9;border-radius:50%;background:#ffffff80;box-shadow:inset 0 1px 0 #fff9,0 8px 26px #15211d35;backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%);cursor:pointer;font:500 17px 'Haven Collection',sans-serif;letter-spacing:0;text-transform:none;transition:transform .3s ease,background .3s ease}
+.haven-chat summary::-webkit-details-marker{display:none}
+.haven-chat summary:hover,.haven-chat summary:focus-visible{transform:translateY(-3px);background:#ffffffb8}
+.haven-chat[open] summary{width:42px;min-height:42px;font-size:13px;margin-bottom:10px}
+.haven-chat .chat-panel{padding:18px 20px;border:1px solid #fff9;border-radius:18px;background:#ffffffb0;box-shadow:0 12px 32px #15211d2e;backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);font:16px/1.45 'Haven Collection',sans-serif;letter-spacing:0;text-transform:none}
+.haven-chat .chat-panel p{margin:0 0 10px}.haven-chat .chat-panel small{font-size:12px;color:#59635d}
+.haven-chat[open]{width:min(360px,calc(100vw - 32px))}
+.haven-chat .chat-panel{padding:0;max-height:calc(100dvh - 100px);overflow:auto;border-radius:20px;background:#ffffffd9}
+.haven-chat .chat-panel header{display:flex;align-items:baseline;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #29342a1d;text-transform:none;letter-spacing:normal;font-size:16px}
+.haven-chat .chat-panel header span{letter-spacing:.18em}.haven-chat .chat-panel header small{font-size:12px;color:#667068}
+.haven-chat .chat-thread{padding:18px 20px 20px}
+.haven-chat .chat-greeting,.haven-chat .chat-reply{background:#fff;border:1px solid #e7e9e3;border-radius:16px 16px 16px 4px;padding:12px 14px;line-height:1.45;margin:0 12px 18px 0}
+.haven-chat .chat-form fieldset{margin:0;padding:0;border:0}.haven-chat .chat-form legend{font-size:13px;margin:0 0 8px;color:#566057}
+.haven-chat .chat-form fieldset label{display:block;position:relative;margin:7px 0;cursor:pointer}
+.haven-chat .chat-form input{position:absolute;opacity:0;width:1px;height:1px}
+.haven-chat .chat-form fieldset span{display:block;padding:10px 12px;border:1px solid #cfd7ce;border-radius:12px;background:#ffffffa8;font-size:14px;line-height:1.3;transition:background .2s,border-color .2s}
+.haven-chat .chat-form input:checked+span{background:#e8f0e9;border-color:#536957}.haven-chat .chat-form input:focus-visible+span{outline:2px solid #536957;outline-offset:2px}
+.haven-chat .chat-compose{margin-top:16px}.haven-chat .chat-compose label{display:block;font-size:13px;margin-bottom:8px}.haven-chat .chat-compose textarea{box-sizing:border-box;width:100%;resize:vertical;min-height:80px;padding:10px 12px;border:1px solid #cfd7ce;border-radius:12px;background:#fffd;color:#202a25;font:14px/1.45 'Haven Collection',sans-serif}
+.haven-chat .chat-compose button{width:100%;margin-top:10px;border:0;border-radius:24px;padding:11px 16px;background:#283b2e;color:#fff;text-decoration:none;font:14px 'Haven Collection',sans-serif;cursor:pointer}
+.haven-chat .chat-reply{margin:16px 0;background:#e8f0e9;border-color:#cfdccf;border-radius:16px 16px 4px 16px}
+.haven-chat .chat-preview-disclaimer{display:block;margin-top:12px;font-size:11px;color:#68736b}
+.haven-chat .chat-selection{margin:12px 0 0 auto;padding:10px 13px;width:fit-content;max-width:90%;background:#e8f0e9;border-radius:16px 16px 4px 16px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.haven-chat .chat-again{border:1px solid #bdc9bf;border-radius:22px;background:#fff9;padding:8px 14px;color:#283b2e;cursor:pointer;font:13px 'Haven Collection',sans-serif}
+@media(max-width:600px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .hero{padding:16px 18px 34px;min-height:100svh}
+  .site-header{grid-template-columns:1fr auto;gap:8px 12px;padding-bottom:8px}
+  .site-header nav{grid-column:1/-1;grid-row:2;justify-self:center;gap:14px;min-width:0}
+  .site-header nav a{font-size:11px;letter-spacing:.06em;min-height:42px}
+  .site-header>.contact-buttons{grid-column:2;grid-row:1}
+  .contact-buttons button,.contact-buttons a{width:28px;min-width:28px}
+  .landing{gap:20px;padding:38px 0 24px}
+  .copy .wordmark{font-size:clamp(54px,16vw,86px)}
+  .copy .tagline{font-size:13px;line-height:1.35}
+  .explore{min-height:44px;margin-top:18px}
+  #home-filters{box-sizing:border-box;width:100%;max-width:390px;padding:15px}
+  #home-filters .booking{margin:0}
+  :is(#home-filters,#stay-calendar) .days button{min-height:42px;max-width:none}
+  #home-filters .month-nav button{min-height:44px;width:44px}
+  #home-filters .stay-search{max-width:none;width:100%}
+  .stays-page{padding-inline:16px}
+  .stays-sidebar{width:100%;margin-block-start:18px}
+  .stay-property img{max-height:none;min-height:0;aspect-ratio:1.65}
+  .stay-property-content{padding:10px 4px 8px}
+  .property-header{padding:14px 18px;flex-wrap:wrap}
+  .property-layout{padding:24px 18px;gap:22px}
+  .property-copy h1{font-size:clamp(36px,10vw,52px)}
+  .property-gallery{gap:8px}.property-gallery img{border-radius:12px}
+  .stay-planner,.villa-notes{margin-inline:18px;padding-block:28px}
+  .reservation{padding:18px}
+  .villa-dates{gap:8px}.villa-dates input{font-size:14px}
+  .planner-calendar .months{display:block}.planner-calendar .months section+section{margin-top:20px}
+  .month-grid button{min-height:42px}
+  .rq-shell h1{font-size:36px;margin:12px 0 24px}
+  .rq-steps details,.rq-grid aside{padding:18px}
+  .rq-grid aside header{align-items:flex-start}
+  .haven-footer{grid-template-columns:minmax(0,1fr) 42px;gap:16px;padding:44px 20px 70px;min-height:0}
+  .haven-footer .footer-mark{font-size:clamp(60px,17vw,80px);letter-spacing:.025em;min-width:0}
+  .haven-footer .footer-actions{grid-column:1/-1;grid-row:2;gap:12px}
+  .haven-footer .footer-contact-row{gap:18px;flex-wrap:wrap}
+  .haven-footer .footer-small{left:20px;bottom:20px;transform:none;gap:16px;font-size:11px}
+  .haven-chat[open]{width:min(360px,calc(100vw - 24px));right:12px}
+  .haven-chat .chat-panel{max-height:calc(100dvh - 94px)}
+  body.mobile-calendar-open{overflow:hidden}
+  #date-calendar{display:none}
+  body.mobile-calendar-open #date-calendar{display:block;position:fixed;z-index:101;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(390px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow-y:auto;margin:0;padding:20px;border:1px solid #ffffffaa;border-radius:22px;background:#f8f8f4f2;color:#263029;text-shadow:none;box-shadow:0 24px 70px #15211d55;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  body.mobile-calendar-open #date-calendar .days button{color:inherit}
+  body.mobile-calendar-open #date-calendar .days button{min-height:42px}
+  body.mobile-calendar-open #date-calendar .month-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin:14px 0}
+  body.mobile-calendar-open #date-calendar #previous{grid-column:1;grid-row:1}
+  body.mobile-calendar-open #date-calendar #month{grid-column:2;grid-row:1;text-align:center;font-size:18px;line-height:1.2;white-space:nowrap}
+  body.mobile-calendar-open #date-calendar #next{grid-column:3;grid-row:1}
+  body.mobile-calendar-open #date-calendar .month-nav button{min-height:44px;width:44px}
+  body.mobile-calendar-open #date-calendar .days button[aria-pressed=true]{color:#fff}
+  #mobile-calendar-backdrop{display:none}
+  body.mobile-calendar-open #mobile-calendar-backdrop{display:block;position:fixed;z-index:100;inset:0;background:#16231b66;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+  body.mobile-calendar-open #date-calendar .mobile-calendar-close{display:block;margin-left:auto;min-width:44px;min-height:44px;border:1px solid #c8d0c8;border-radius:50%;font-size:23px;line-height:1;text-decoration:none}
+  #date-calendar .calendar-top{align-items:center}
+  #home-filters .stay-search{margin-top:0}
+}
+#date-calendar .mobile-calendar-close{display:none}
+.haven-footer{grid-template-columns:44px minmax(0,360px);justify-content:center;align-items:start;gap:26px 26px;padding-top:62px;padding-bottom:58px}
+.haven-footer .footer-mark{grid-column:1/-1;grid-row:1;text-align:center;justify-self:center;line-height:1}
+.haven-footer .footer-social{grid-column:1;grid-row:2;align-self:start;margin:0;padding-top:2px}
+.haven-footer .footer-actions{grid-column:2;grid-row:2;align-self:start;padding:0}
+@media(max-width:600px){
+  .haven-footer{grid-template-columns:42px minmax(0,1fr);justify-content:stretch;gap:24px 16px;padding:38px 20px 72px}
+  .haven-footer .footer-mark{font-size:clamp(54px,16vw,76px);letter-spacing:.02em;max-width:100%}
+  .haven-footer .footer-social{grid-column:1;grid-row:2;gap:12px;padding-top:0}
+  .haven-footer .footer-actions{grid-column:2;grid-row:2;gap:14px}
+  .haven-footer .footer-actions>a,.haven-footer .footer-contact-row a{font-size:16px;white-space:normal}
+  .haven-footer .footer-contact-row{gap:12px}
+}
 </style>
 <!-- Optional availability endpoint: JSON keyed by one, two, three, each containing [arrival, departure) ISO date pairs. -->
 <meta name="availability-url" content="">
 </head>
 <body>
+<div id="mobile-calendar-backdrop" aria-hidden="true"></div>
 <main id="home">
 <section class="hero" aria-label="Haven landing page">
 <div class="scene" aria-hidden="true"></div>
 <div class="shade" aria-hidden="true"></div>
 <header class="site-header">
-  <div class="header-left"><a class="site-brand" href="#home" aria-label="Haven home">Haven</a><div class="contact-buttons" role="group" aria-label="Haven contact"><button type="button" disabled aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></button><button type="button" disabled aria-label="WhatsApp" title="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l-2 3 4.5-1.1A9 9 0 1 0 5 18Z"/><path d="M9 8c-2 2 3 7 5 7l2-1-2.5-1.5-1 1c-1.5-.7-2.4-1.7-3-3l1-1L9 8Z" fill="currentColor"/></svg></button><button type="button" disabled aria-label="Email" title="Email"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button><button type="button" disabled aria-label="Phone" title="Phone"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg></button></div></div>
+  <div class="header-left"><a class="site-brand" href="#home" aria-label="Haven home">Haven</a></div>
   <nav aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#stays">Villas</a>
     <a href="#stays">Booking</a>
   </nav>
+  <div class="contact-buttons" role="group" aria-label="Haven contact"><a href="https://instagram.com/haven.paros" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><button type="button" disabled aria-label="WhatsApp" title="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l-2 3 4.5-1.1A9 9 0 1 0 5 18Z"/><path d="M9 8c-2 2 3 7 5 7l2-1-2.5-1.5-1 1c-1.5-.7-2.4-1.7-3-3l1-1L9 8Z" fill="currentColor"/></svg></button><button type="button" disabled aria-label="Email" title="Email"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button><button type="button" disabled aria-label="Phone" title="Phone"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg></button></div>
 </header>
 <div class="landing">
   <div class="copy">
@@ -524,7 +647,7 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
   </div>
   <div id="home-filters">
 <section id="date-calendar" class="booking" aria-labelledby="calendar-title">
-  <div class="calendar-top"><h2 id="calendar-title">Choose check-in</h2></div>
+  <div class="calendar-top"><h2 id="calendar-title">Choose check-in</h2><button class="mobile-calendar-close" type="button" aria-label="Close calendar">×</button></div>
   <div class="month-nav">
     <span id="month" aria-live="polite"></span>
     <button id="previous" type="button" aria-label="Previous month">‹</button>
@@ -635,7 +758,7 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
 <div class="escape-intro"><h2 id="escape-heading">GOING AROUND PAROS? <br>WE GOT YOU!</h2><p>Choose a category to explore Paros.</p></div>
 <div class="escape-grid"><a class="escape-card" href="restaurants.html" aria-label="Restaurants"><img src="assets/paros-restaurants.jpg" alt="" loading="lazy"><span class="escape-arrow" aria-hidden="true">↗</span><div><h3>Restaurants</h3><p>Find a table for lunch or dinner.</p></div></a><a class="escape-card" href="entertainment-museums.html" aria-label="Entertainment &amp; Museums"><img src="assets/paros-museums.jpg" alt="" loading="lazy"><span class="escape-arrow" aria-hidden="true">↗</span><div><h3>Entertainment &amp; Museums</h3><p>Explore local culture and places to go out.</p></div></a><a class="escape-card" href="sightseeing.html" aria-label="Sightseeing"><img src="assets/paros-sightseeing.jpg" alt="" loading="lazy"><span class="escape-arrow" aria-hidden="true">↗</span><div><h3>Sightseeing</h3><p>Discover villages, viewpoints, and landmarks.</p></div></a></div></section>
 <section class="closing-stay"><img src="assets/villa-1-sunlit-pool-terrace.webp" alt="" loading="lazy"><div><h2>Why wait for tomorrow?<br>Book your stay.</h2><p>Choose your dates and discover Haven in Paros.</p><a class="escape-action" href="#stays">Check availability →</a></div></section>
-</main>
+<footer class="haven-footer"><p class="footer-mark">HAVEN</p><div class="footer-social"><a href="contact.html#phone" aria-label="WhatsApp contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l-2 3 4.5-1.1A9 9 0 1 0 5 18Z"/><path d="M9 8c-2 2 3 7 5 7l2-1-2.5-1.5-1 1c-1.5-.7-2.4-1.7-3-3l1-1L9 8Z" fill="currentColor"/></svg></a><a href="https://instagram.com/haven.paros" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a></div><div class="footer-actions"><a href="contact.html">Let’s get in touch ↗</a><a href="arrival.html">Check your arrival ↗</a><a href="#stays">Check our availabilities ↗</a><div class="footer-contact-row"><a href="contact.html#email">Email us ↗</a><a href="contact.html#phone">Call us ↗</a></div></div><div class="footer-small"><span>Privacy &amp; Cookies</span><span class="cookie-settings">Cookie settings</span></div></footer></main>
 <section id="stays" class="stays-page" hidden aria-labelledby="stays-title">
   <header class="stays-header"><a href="#home">← Haven home</a></header>
   <div class="stays-body">
@@ -644,28 +767,11 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
       <aside class="stays-sidebar" aria-label="Booking filters">
         <div id="stay-calendar"></div>
         <div id="stay-filters" hidden></div>
-<form id="amenity-filters" aria-label="Villa features">
-  <fieldset><legend>Amenities</legend>
-    <label><input type="checkbox" value="pool"> Swimming pool</label>
-    <label><input type="checkbox" value="wifi"> Wi-Fi</label>
-    <label><input type="checkbox" value="ac"> Air conditioning</label>
-    <label><input type="checkbox" value="parking"> On-site parking</label>
-    <label><input type="checkbox" value="kitchen"> Full kitchen</label>
-    <label><input type="checkbox" value="laundry"> Washer</label>
-    <label><input type="checkbox" value="pets"> Pets allowed</label>
-    <label><input type="checkbox" value="crib"> Crib available</label>
-  </fieldset>
-  <fieldset><legend>Accessibility</legend>
-    <label><input type="checkbox" value="stepfree"> Step-free entrance</label>
-    <label><input type="checkbox" value="shower"> Roll-in shower</label>
-  </fieldset>
-  <button type="reset" id="clear-amenities" disabled>Clear features</button>
-</form>
-        <small class="stay-preview-note">Sample availability and villa features</small>
+        <p class="stay-intro">Every Haven villa opens onto its own pool and a generous porch, with open views across the Paros landscape. The indoor and outdoor spaces flow together, making it easy to settle in, step outside, and enjoy the island at your own pace. Each villa is easy to reach, with a welcoming layout designed for a comfortable arrival and stay.</p>
+<small class="stay-preview-note">Sample availability</small>
         <p id="stay-summary" role="status"></p>
       </aside>
       <section aria-label="Villa results">
-      <h2>Explore the villas</h2>
       <div class="stay-grid" id="stay-properties">
         <article class="stay-property" data-result-villa="one">
           <img src="assets/villa-1-sunlit-pool-terrace.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
@@ -710,9 +816,6 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
         <small class="villa-date-status" role="status"></small>
         <button type="button" class="property-availability jump">Check availability ▦</button>
         <p class="property-description">Designed for long days outdoors, Villa 1 takes its cue from the clean lines of Cycladic architecture. Shaded seating offers a cool spot between swims, with open sky overhead. Bring your coffee outside in the morning, then come back with a book when the midday sun is high. The pleasure of the layout is how easily everyone can spend time together while doing their own thing. One person can slip into the pool while another finishes a chapter in the shade, close enough to carry on a conversation across the water.</p>
-        <h2>Villa features</h2>
-        <ul class="property-amenities"><li>Swimming pool</li><li>Wi-Fi</li><li>Air conditioning</li><li>On-site parking</li><li>Full kitchen</li><li>Washer</li><li>Crib available</li></ul>
-        <small>Sample features</small>
       </section>
       <section class="property-gallery" aria-label="Property photos">
 <figure><img src="assets/villa-1-sunlit-pool-terrace.webp" alt="Sunlit pool terrace" loading="lazy" decoding="async"><figcaption>Sunlit pool terrace</figcaption></figure>
@@ -737,9 +840,6 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
         <small class="villa-date-status" role="status"></small>
         <button type="button" class="property-availability jump">Check availability ▦</button>
         <p class="property-description">Villa 2 is designed around the terrace and the changing light on the hillside. In the late afternoon, the stone takes on a warmer colour as the sun drops. It’s a good place to settle in for the evening, share something to eat and linger over the last glass. If you’re cooking at the villa, take dinner outside just before sunset. From the same seat you can see the last light catch the rough edges of the stone, then fade until the outline of the hill is all that stands out against the sky.</p>
-        <h2>Villa features</h2>
-        <ul class="property-amenities"><li>Wi-Fi</li><li>Air conditioning</li><li>On-site parking</li><li>Full kitchen</li><li>Pets allowed</li><li>Step-free entrance</li><li>Roll-in shower</li></ul>
-        <small>Sample features</small>
       </section>
       <section class="property-gallery" aria-label="Property photos">
 <figure><img src="assets/villa-2-illuminated-dining-terrace.webp" alt="Illuminated dining terrace" loading="lazy" decoding="async"><figcaption>Illuminated dining terrace</figcaption></figure>
@@ -764,9 +864,6 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
         <small class="villa-date-status" role="status"></small>
         <button type="button" class="property-availability jump">Check availability ▦</button>
         <p class="property-description">Villa 3 is designed to keep the Parian landscape in view. Rocky slopes rise beyond the pool, softened here and there by Mediterranean greenery. Take an early swim while the hills are still in shade, or spend the afternoon by the water watching the light move across the rocks. From the water, the blue of the pool picks up the silvery greens and warm greys of the hillside. Come back to the same spot later in the day and different details come into focus, from a pale patch of exposed rock to the darker folds between slopes.</p>
-        <h2>Villa features</h2>
-        <ul class="property-amenities"><li>Swimming pool</li><li>Wi-Fi</li><li>Air conditioning</li><li>Full kitchen</li><li>Washer</li><li>Pets allowed</li><li>Crib available</li><li>Step-free entrance</li></ul>
-        <small>Sample features</small>
       </section>
       <section class="property-gallery" aria-label="Property photos">
 <figure><img src="assets/villa-3-swimming-pool-at-sunset.webp" alt="Swimming pool at sunset" loading="lazy" decoding="async"><figcaption>Swimming pool at sunset</figcaption></figure>
@@ -778,16 +875,7 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
 </section>
     </div>
 <section class="stay-planner"><div class="reservation"><h2>Your stay</h2><div class="villa-dates"><label>Check-in<input type="date" data-start></label><label>Check-out<input type="date" data-end></label></div><div class="villa-dates party"><label>Adults<input type="number" min="1"></label><label>Children<input type="number" min="0"></label></div><button class="review-stay">Proceed to payment</button><p role="status" class="review-note"></p></div><div class="planner-calendar"><header><button class="prev" aria-label="Previous month">‹</button><h2>Stay dates</h2><button class="next" aria-label="Next month">›</button></header><label class="month-jump">Jump to month <input type="month" aria-label="Jump to month"></label><div class="edit-dates"><button type="button" data-edit-start>Edit check-in</button><button type="button" data-edit-end>Edit check-out</button></div><div class="months"></div><button class="reset-range">Clear dates</button></div></section><section class="villa-notes"><h2>Things to know</h2><div><details><summary>Arrival & departure</summary><p>Confirm arrival and departure times with the villa host.</p></details><details><summary>House rules</summary><p>Ask the host about visitors, pets and quiet hours before booking.</p></details><details><summary>Safety & accessibility</summary><p>Contact the host for villa-specific safety equipment and access details.</p></details><details><summary>Cancellation terms</summary><p>Request the cancellation and refund terms with your rate quote.</p></details></div></section></div></main>
-<aside class="haven-chat" aria-label="Haven assistance" hidden>
-  <div id="chat-preview" class="chat-preview">
-    <a class="chat-message" target="_blank" rel="noopener noreferrer" data-whatsapp="">
-    <span>Hi, at Haven we tend to provide human assistance would you like us to assist?</span>
-  </a>
-  <button class="chat-close" type="button" aria-label="Dismiss welcome message">×</button>
-    <p class="chat-status" role="status"></p>
-  </div>
-  <button class="chat-reopen" type="button" aria-label="Toggle Haven assistance preview" aria-expanded="true" aria-controls="chat-preview"><img src="assets/08711216ad389668.webp" alt="" width="48" height="48"></button>
-</aside>
+<details class="haven-chat" aria-label="Haven assistance"><summary aria-label="Open Haven assistance">Hi!</summary><div class="chat-panel"><header><span>HAVEN</span><small>Guest assistance</small></header><div class="chat-thread"><p class="chat-greeting">Welcome to Haven! Our human agent will be with you shortly. Would it be possible to select the reason for your inquiry?</p><form class="chat-form"><fieldset><legend>How can we help?</legend><label><input type="radio" name="reason" value="General inquiry about the villas" required><span>General inquiry about the villas</span></label><label><input type="radio" name="reason" value="Booking change"><span>Booking change</span></label><label><input type="radio" name="reason" value="Booking cancellation"><span>Booking cancellation</span></label><label><input type="radio" name="reason" value="Payment inquiry"><span>Payment inquiry</span></label><label><input type="radio" name="reason" value="Other"><span>Other</span></label></fieldset><div class="chat-compose" hidden><label for="chat-message-input">Tell us a little more <small>(optional)</small></label><textarea id="chat-message-input" rows="3" placeholder="Write your message here..."></textarea><button type="submit">Send inquiry →</button></div></form><div class="chat-simulation" hidden><p class="chat-selection"></p><p class="chat-reply" role="status">We will be with you shortly.</p><button class="chat-again" type="button">Start another inquiry</button></div><small class="chat-preview-disclaimer">Preview only · Messages are not sent yet.</small></div></div></details>
 <main id="request-page" hidden><div class="rq-shell"><a class="rq-back">Back to villa</a><h1 tabindex="-1">Reservation request</h1><div class="rq-grid"><section class="rq-steps">
 <details open><summary>1. Choose when to pay</summary><label><input type="radio" name="schedule" value="Pay in full" checked> Pay in full</label><label><input type="radio" name="schedule" value="Split payment"> Part now, balance later</label><label><input type="radio" name="schedule" value="Three instalments"> Three instalments</label><p>Payment preferences are subject to your final quote.</p><button data-next="1">Continue</button></details>
 <details><summary>2. Payment method</summary><label><input type="radio" name="method" value="Credit or debit card" checked> Credit or debit card</label><label><input type="radio" name="method" value="Bank transfer" > Bank transfer</label><label><input type="radio" name="method" value="PayPal" > PayPal</label><label><input type="radio" name="method" value="Apple Pay" > Apple Pay</label><label><input type="radio" name="method" value="Google Pay" > Google Pay</label><button data-next="2">Continue to guest details</button></details>
@@ -931,14 +1019,33 @@ function selectDate(time) {
     selection.textContent = dateLabel.format(arrival) + ' – ' + dateLabel.format(departure) + ' · ' + nights + ' ' + nightLabel;
     setCalendarStep(true);
     days.querySelector('button[data-date="' + time + '"]')?.focus({preventScroll:true});
+    if (matchMedia('(max-width: 600px)').matches) closeMobileCalendar();
   }
 }
 
 function openCalendar(selectArrival) {
   setCalendarStep(selectArrival || arrival === null);
-  calendar.scrollIntoView({block:'nearest'});
+  if (matchMedia('(max-width: 600px)').matches) {
+    calendarMobileParent = calendar.parentElement;
+    document.body.append(calendar);
+    document.body.classList.add('mobile-calendar-open');
+  }
+  else calendar.scrollIntoView({block:'nearest'});
   focusCalendarDay();
 }
+
+let calendarMobileParent = null;
+function closeMobileCalendar() {
+  document.body.classList.remove('mobile-calendar-open');
+  if (calendarMobileParent) calendarMobileParent.append(calendar);
+  calendarMobileParent = null;
+  (pickingArrival ? checkIn : checkOut).focus({preventScroll:true});
+}
+calendar.querySelector('.mobile-calendar-close').addEventListener('click', closeMobileCalendar);
+document.querySelector('#mobile-calendar-backdrop').addEventListener('click', closeMobileCalendar);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.body.classList.contains('mobile-calendar-open')) closeMobileCalendar();
+});
 
 function focusCalendarDay() {
   const selected = pickingArrival ? arrival : departure;
@@ -1041,17 +1148,7 @@ async function syncAvailability() {
   window.setTimeout(syncAvailability, 60000);
 }
 
-const amenityForm = document.querySelector('#amenity-filters');
-const clearAmenities = document.querySelector('#clear-amenities');
-const sampleAmenities = {
-  one: ['pool','wifi','ac','parking','kitchen','laundry','crib'],
-  two: ['wifi','ac','parking','kitchen','pets','stepfree','shower'],
-  three: ['pool','wifi','ac','kitchen','laundry','pets','crib','stepfree']
-};
-
 function refreshResults() {
-  const features = [...amenityForm.querySelectorAll('input:checked')].map(input => input.value);
-  clearAmenities.disabled = features.length === 0;
   const completeStay = arrival !== null && departure !== null;
   const adultCount = adults.valueAsNumber;
   const childCount = children.valueAsNumber;
@@ -1064,13 +1161,12 @@ function refreshResults() {
   let matches = 0;
   for (const {card, dates, id} of propertyCards) {
     const selected = !villa.value || villa.value === id;
-    const hasFeatures = features.every(feature => sampleAmenities[id].includes(feature));
-    card.hidden = !occupied || !(selected && hasFeatures && (!completeStay || isVillaAvailable(id, arrival, departure)));
+    card.hidden = !occupied || !(selected && (!completeStay || isVillaAvailable(id, arrival, departure)));
     if (!card.hidden) matches++;
     dates.textContent = dateRange;
   }
   if (matches === 0) {
-    result.textContent = 'No villas match these filters in the preview. Try changing the dates, villa, or features.';
+    result.textContent = 'No villas match these filters in the preview. Try changing the dates or villa.';
   } else if (!completeStay) {
     result.textContent = matches + (matches === 1 ? ' villa matches' : ' villas match') +
       '. Select dates to check preview availability.';
@@ -1158,6 +1254,7 @@ function setupPlanner(page,id) {
 }
 let checkoutRequest='';
 function showPage() {
+  if (document.body.classList.contains('mobile-calendar-open')) closeMobileCalendar();
   const hash = location.hash;
   const request=document.querySelector('#request-page');
   request.hidden=true;
@@ -1255,8 +1352,6 @@ function showPage() {
   }
 }
 
-amenityForm.addEventListener('change', refreshResults);
-amenityForm.addEventListener('reset', () => setTimeout(refreshResults, 0));
 search.addEventListener('change', refreshResults);
 search.addEventListener('submit', event => {
   event.preventDefault();
@@ -1273,32 +1368,14 @@ window.addEventListener('hashchange', showPage);
 villa.addEventListener('change', reconcileDates);
 showPage();
 if (availabilityUrl) {
-  document.querySelector('.stay-preview-note').textContent = 'Sample villa features';
+  document.querySelector('.stay-preview-note').textContent = 'Availability preview';
   syncAvailability();
 }
 
-const chat = document.querySelector('.haven-chat');
-const chatMessage = chat.querySelector('.chat-message');
-const chatClose = chat.querySelector('.chat-close');
-const chatReopen = chat.querySelector('.chat-reopen');
-const chatStatus = chat.querySelector('.chat-status');
-const havenWhatsApp = chatMessage.dataset.whatsapp;
-const chatPreview = chat.querySelector('.chat-preview');
-if (/^[1-9][0-9]{6,14}$/.test(havenWhatsApp)) {
-  chatMessage.href = 'https://wa.me/' + havenWhatsApp + '?text=' + encodeURIComponent('Hi Haven, I would like some assistance.');
-} else {
-  chatStatus.textContent = 'WhatsApp assistance is coming soon.';
-}
-function showChatPreview(visible) {
-  chatPreview.hidden = !visible;
-  chatReopen.setAttribute('aria-expanded', String(visible));
-}
-chatClose.addEventListener('click', () => {
-  showChatPreview(false);
-  chatReopen.focus();
-});
-chatReopen.addEventListener('click', () => showChatPreview(chatPreview.hidden));
-window.setTimeout(() => { chat.hidden = false; }, 1900);
+const chatForm=document.querySelector('.chat-form');
+chatForm.addEventListener('change',()=>{chatForm.querySelector('.chat-compose').hidden=false});
+chatForm.addEventListener('submit',event=>{event.preventDefault();const reason=chatForm.querySelector('input[name=reason]:checked');if(!reason)return;const message=chatForm.querySelector('textarea').value.trim();document.querySelector('.chat-selection').textContent=reason.value+(message?'\n'+message:'');chatForm.hidden=true;document.querySelector('.chat-simulation').hidden=false});
+document.querySelector('.chat-again').addEventListener('click',()=>{chatForm.reset();chatForm.querySelector('.chat-compose').hidden=true;chatForm.hidden=false;document.querySelector('.chat-simulation').hidden=true});
 
 const reviewList = document.querySelector('#review-list');
 
