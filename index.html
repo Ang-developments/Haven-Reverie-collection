@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-Ol0ZiJEWB9sn/H0K60DmSW2bUAKvkLcbgATSgE9opZE='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-EaxXavEwh/4rNHAzn4CD9qGcGp7NbPmH++Mat2nyaOs='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Haven. Three private villas.">
 <title>Haven · Private Villas</title>
@@ -13,7 +13,7 @@
 body{margin:0;background:#25281f;color:#fff8e9;font:14px system-ui,sans-serif}
 .hero{position:relative;min-height:100vh;min-height:100svh;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-align:center;padding:clamp(18px,4vw,54px)}
 .scene,.shade{position:absolute;inset:0;pointer-events:none}
-.scene,.property-collection-photo{background:#39392d url('assets/villa-1-sunlit-pool-terrace.webp') center 54%/cover no-repeat;}
+.scene,.property-collection-photo{background:#39392d url('assets/ANTIPARELIA_9029_4K.webp') center 54%/cover no-repeat;}
 .scene{z-index:-3}
 
 @media (prefers-reduced-motion: no-preference) {
@@ -197,6 +197,7 @@ body,.hero,.villas{background:#fff}
 .haven-reviews h2 em{font-weight:inherit}
 .review-list{
   overflow-anchor:none;
+  cursor:grab;
   display:grid;
   grid-auto-flow:column;
   grid-auto-columns:clamp(235px,76vw,310px);
@@ -208,6 +209,8 @@ body,.hero,.villas{background:#fff}
   margin:0;
   padding:4px 0 10px;
 }
+.review-list.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.review-list img{user-select:none;-webkit-user-drag:none}
 .review-list li{
   display:flex;
   flex-direction:column;
@@ -431,6 +434,11 @@ body :is(h2,h3){letter-spacing:.045em}
 .review-list li{aspect-ratio:0.74;min-height:0;border-radius:17px;background:#f8f7f4;padding:clamp(17px,2vw,29px);box-shadow:none;border:0;backdrop-filter:none}
 .review-list blockquote{font:normal clamp(18px,1.45vw,23px)/1.35 'Haven Collection',sans-serif}
 .review-list li.review-photo{padding:0;overflow:hidden}
+@media(max-width:700px){
+  .review-list{grid-auto-columns:min(82vw,340px);gap:12px;padding:4px 9vw 12px;scroll-padding-inline:9vw;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .review-list li{scroll-snap-align:center;aspect-ratio:auto;min-height:330px;box-sizing:border-box;padding:22px}
+  .review-list li.review-photo{aspect-ratio:.82;min-height:0;padding:0}
+}
 .review-photo img,.escape-card img,.closing-stay img{display:block;width:100%;height:100%;object-fit:cover}
 .escape-section{padding:clamp(32px,5vw,78px) clamp(14px,2vw,30px);color:#222823;background:white}
 .escape-intro{max-width:1130px;margin:0 auto 30px;display:flex;justify-content:space-between;align-items:center;gap:24px}
@@ -620,6 +628,53 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
   .haven-footer .footer-actions>a,.haven-footer .footer-contact-row a{font-size:16px;white-space:normal}
   .haven-footer .footer-contact-row{gap:12px}
 }
+
+/* Reverie collection: alternating editorial cards */
+#villas{padding-inline:clamp(20px,5vw,76px)}
+#villa-carousel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);max-width:1180px;margin:var(--heading-gap) auto 0;padding:0;overflow:visible;scroll-snap-type:none;scrollbar-width:auto}
+#villa-carousel .villa-card{display:flex;flex-direction:column;align-items:stretch;justify-items:stretch;gap:0;min-width:0;width:100%;height:auto;overflow:visible;isolation:auto;border-radius:0;background:#fff;color:#202720;box-shadow:none;scroll-snap-align:none;cursor:default}
+#villa-carousel .villa-card::after{display:none}
+#villa-carousel .villa-card-photo{position:relative;overflow:hidden;aspect-ratio:1.34;border-radius:10px;background:#d8d6cf;box-shadow:0 10px 24px #17211a1b}
+#villa-carousel .villa-card-photo img{position:absolute;inset:0;z-index:auto;width:100%;height:100%;object-fit:cover}
+#villa-carousel .villa-card-photo span{position:absolute;right:14px;bottom:14px;padding:5px 9px;border-radius:20px;background:#f9f8f2d9;color:#263029;font-size:12px;letter-spacing:.08em}
+#villa-carousel .villa-card-content{display:flex;flex-direction:column;align-items:stretch;width:auto;max-width:none;min-height:clamp(178px,15vw,205px);box-sizing:border-box;margin:0;padding:clamp(13px,1.4vw,19px) clamp(5px,.9vw,13px);border:0;border-radius:0;background:#fff;color:#202720;backdrop-filter:none;-webkit-backdrop-filter:none}
+#villa-carousel .villa-card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#villa-carousel .villa-card-heading h3{margin:0;font-size:clamp(21px,2.1vw,30px);line-height:1.12}
+#villa-carousel .villa-card-heading span{padding:5px 9px;border:1px solid #c5c8c0;border-radius:20px;white-space:nowrap;font-size:11px;letter-spacing:.02em}
+#villa-carousel .villa-card-location{margin:9px 0 0;color:#6b7069;font-size:12px;line-height:1.4}
+#villa-carousel .villa-card-description{margin:10px 0 14px;max-width:33ch;color:#5a6059;font-size:14px;line-height:1.45}
+#villa-carousel .villa-card a{display:inline-flex;align-items:center;justify-content:space-between;align-self:flex-start;gap:14px;min-height:38px;margin-top:auto;padding:0 6px 0 15px;border:1px solid #536054;border-radius:40px;background:transparent;color:#202820;text-decoration:none;font-size:13px}
+#villa-carousel .villa-card a span{display:grid;place-items:center;width:27px;height:27px;border:1px solid #536054;border-radius:50%;background:transparent;color:#202820;font-size:17px}
+#villa-carousel .villa-card a::after{display:none}
+#villa-carousel .villa-card a:focus-visible{outline:2px solid #202820;outline-offset:3px}
+#villa-carousel .villa-card:is(:hover,:focus-within) img{transform:scale(1.035)}
+#villas .villa-preview-note{display:none}
+@media(max-width:850px){#villa-carousel{gap:16px}#villa-carousel .villa-card-content{min-height:205px;padding:14px 3px}#villa-carousel .villa-card-heading{align-items:flex-start;flex-direction:column}#villa-carousel .villa-card-heading span{font-size:10px}}
+@media(max-width:620px){#villas{padding-inline:22px}#villa-carousel{grid-template-columns:1fr;gap:32px;max-width:420px}#villa-carousel .villa-card-content{min-height:0;padding:15px 4px 17px}#villa-carousel .villa-card-heading{flex-direction:row;align-items:center}#villa-carousel .villa-card-photo{aspect-ratio:1.4}#villa-carousel .villa-card-description{max-width:none}#villa-carousel .villa-card a{margin-top:7px}}
+
+/* More relaxed section rhythm and a slightly smaller desktop scale. */
+#home{--section-inset:clamp(62px,7vw,100px);--heading-gap:clamp(24px,3vw,42px)}
+#home .haven-experience{padding-top:clamp(76px,9vw,126px)}
+#home .haven-benefits{max-width:1120px}
+#home :is(.haven-benefits h2,.haven-reviews h2,.escape-intro h2){font-size:clamp(25px,3.2vw,42px)}
+#home .experience-grid{max-width:1000px;gap:clamp(28px,4vw,60px)}
+#home .experience-grid p{font-size:clamp(16px,1.3vw,19px)}
+#home #villa-carousel{max-width:1060px;gap:clamp(20px,2.4vw,34px)}
+#home #villa-carousel .villa-card-photo{aspect-ratio:1.5}
+#home #villa-carousel .villa-card-heading h3{font-size:clamp(20px,1.9vw,27px)}
+#home .review-list{grid-auto-columns:clamp(205px,18vw,260px)}
+#home .review-list li{aspect-ratio:.86}
+#home .escape-grid{max-width:1160px;margin-inline:auto;gap:18px}
+#home .escape-card{aspect-ratio:1.28}
+#home .closing-stay{min-height:clamp(310px,36vw,500px)}
+@media(max-width:700px){
+  #home{--section-inset:clamp(52px,12vw,76px);--heading-gap:24px}
+  #home .haven-experience{padding-top:64px}
+  #home .review-list{grid-auto-columns:min(78vw,310px)}
+  #home .review-list li{aspect-ratio:auto;min-height:315px}
+  #home .review-list li.review-photo{aspect-ratio:.82;min-height:0}
+  #home .escape-card{aspect-ratio:1.55}
+}
 </style>
 <!-- Optional availability endpoint: JSON keyed by one, two, three, each containing [arrival, departure) ISO date pairs. -->
 <meta name="availability-url" content="">
@@ -696,33 +751,35 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
 <section id="villas" class="villas" aria-labelledby="villas-title">
   <h2 id="villas-title">Haven’s Reverie Collection</h2>
   
-  <div class="villa-grid" id="villa-carousel" tabindex="0" role="region" aria-label="Villa carousel">
-    <article class="villa-card" style="--villa-tone:#343d31">
-      <img src="assets/villa-1-sunlit-pool-terrace.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
+  <div class="villa-grid" id="villa-carousel" role="region" aria-label="Explore the three villas">
+    <article class="villa-card">
       <div class="villa-card-content">
-        <h3>Villa 1</h3>
-        <p class="villa-card-location">Paros, Greece</p>
-        <a href="#villa-1" data-villa="one" aria-label="View Villa 1">View villa <span aria-hidden="true">&#8594;</span></a>
+        <div class="villa-card-heading"><h3>Villa 1</h3><span>Private pool</span></div>
+        <p class="villa-card-location">Paros, Greece · Reverie Collection</p>
+        <p class="villa-card-description">Light-filled interiors opening onto a generous terrace and pool.</p>
+        <a href="#villa-1" data-villa="one" aria-label="Explore Villa 1">Explore villa <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="villa-card-photo"><img src="assets/ANTIPARELIA_9029_4K.webp" alt="Villa 1 pool and terrace at golden hour" width="720" height="690" loading="lazy" decoding="async"><span>01 / 03</span></div>
+    </article>
+    <article class="villa-card villa-card-featured">
+      <div class="villa-card-photo"><img src="assets/ANTIPARELIA_Golden_Hour_01_4K.webp" alt="Villa 2 stone terrace and private pool" width="720" height="690" loading="lazy" decoding="async"><span>02 / 03</span></div>
+      <div class="villa-card-content">
+        <div class="villa-card-heading"><h3>Villa 2</h3><span>Private pool</span></div>
+        <p class="villa-card-location">Paros, Greece · Reverie Collection</p>
+        <p class="villa-card-description">A shaded stone porch made for slow afternoons beside the water.</p>
+        <a href="#villa-2" data-villa="two" aria-label="Explore Villa 2">Explore villa <span aria-hidden="true">↗</span></a>
       </div>
     </article>
-    <article class="villa-card" style="--villa-tone:#35332c">
-      <img src="assets/villa-2-illuminated-dining-terrace.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
+    <article class="villa-card">
       <div class="villa-card-content">
-        <h3>Villa 2</h3>
-        <p class="villa-card-location">Paros, Greece</p>
-        <a href="#villa-2" data-villa="two" aria-label="View Villa 2">View villa <span aria-hidden="true">&#8594;</span></a>
+        <div class="villa-card-heading"><h3>Villa 3</h3><span>Private pool</span></div>
+        <p class="villa-card-location">Paros, Greece · Reverie Collection</p>
+        <p class="villa-card-description">An open terrace with a pool and room to take in the landscape.</p>
+        <a href="#villa-3" data-villa="three" aria-label="Explore Villa 3">Explore villa <span aria-hidden="true">↗</span></a>
       </div>
-    </article>
-    <article class="villa-card" style="--villa-tone:#3a3c2f">
-      <img src="assets/villa-3-swimming-pool-at-sunset.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
-      <div class="villa-card-content">
-        <h3>Villa 3</h3>
-        <p class="villa-card-location">Paros, Greece</p>
-        <a href="#villa-3" data-villa="three" aria-label="View Villa 3">View villa <span aria-hidden="true">&#8594;</span></a>
-      </div>
+      <div class="villa-card-photo"><img src="assets/IMG_8989_4K.webp" alt="Villa 3 exterior, terrace and pool" width="720" height="690" loading="lazy" decoding="async"><span>03 / 03</span></div>
     </article>
   </div>
-  <p class="villa-preview-note">Preview imagery.</p>
 </section>
 
 <section class="haven-benefits" aria-labelledby="benefits-title">
@@ -757,7 +814,7 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
 <section class="escape-section" aria-labelledby="escape-heading">
 <div class="escape-intro"><h2 id="escape-heading">GOING AROUND PAROS? <br>WE GOT YOU!</h2><p>Choose a category to explore Paros.</p></div>
 <div class="escape-grid"><a class="escape-card" href="restaurants.html" aria-label="Restaurants"><img src="assets/paros-restaurants.jpg" alt="" loading="lazy"><span class="escape-arrow" aria-hidden="true">↗</span><div><h3>Restaurants</h3><p>Find a table for lunch or dinner.</p></div></a><a class="escape-card" href="entertainment-museums.html" aria-label="Entertainment &amp; Museums"><img src="assets/paros-museums.jpg" alt="" loading="lazy"><span class="escape-arrow" aria-hidden="true">↗</span><div><h3>Entertainment &amp; Museums</h3><p>Explore local culture and places to go out.</p></div></a><a class="escape-card" href="sightseeing.html" aria-label="Sightseeing"><img src="assets/paros-sightseeing.jpg" alt="" loading="lazy"><span class="escape-arrow" aria-hidden="true">↗</span><div><h3>Sightseeing</h3><p>Discover villages, viewpoints, and landmarks.</p></div></a></div></section>
-<section class="closing-stay"><img src="assets/villa-1-sunlit-pool-terrace.webp" alt="" loading="lazy"><div><h2>Why wait for tomorrow?<br>Book your stay.</h2><p>Choose your dates and discover Haven in Paros.</p><a class="escape-action" href="#stays">Check availability →</a></div></section>
+<section class="closing-stay"><img src="assets/ANTIPARELIA_9029_4K.webp" alt="" loading="lazy"><div><h2>Why wait for tomorrow?<br>Book your stay.</h2><p>Choose your dates and discover Haven in Paros.</p><a class="escape-action" href="#stays">Check availability →</a></div></section>
 <footer class="haven-footer"><p class="footer-mark">HAVEN</p><div class="footer-social"><a href="contact.html#phone" aria-label="WhatsApp contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18l-2 3 4.5-1.1A9 9 0 1 0 5 18Z"/><path d="M9 8c-2 2 3 7 5 7l2-1-2.5-1.5-1 1c-1.5-.7-2.4-1.7-3-3l1-1L9 8Z" fill="currentColor"/></svg></a><a href="https://instagram.com/haven.paros" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a></div><div class="footer-actions"><a href="contact.html">Let’s get in touch ↗</a><a href="arrival.html">Check your arrival ↗</a><a href="#stays">Check our availabilities ↗</a><div class="footer-contact-row"><a href="contact.html#email">Email us ↗</a><a href="contact.html#phone">Call us ↗</a></div></div><div class="footer-small"><span>Privacy &amp; Cookies</span><span class="cookie-settings">Cookie settings</span></div></footer></main>
 <section id="stays" class="stays-page" hidden aria-labelledby="stays-title">
   <header class="stays-header"><a href="#home">← Haven home</a></header>
@@ -774,7 +831,7 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
       <section aria-label="Villa results">
       <div class="stay-grid" id="stay-properties">
         <article class="stay-property" data-result-villa="one">
-          <img src="assets/villa-1-sunlit-pool-terrace.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
+          <img src="assets/ANTIPARELIA_9029_4K.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
           <div class="stay-property-content">
             <h3>Villa 1</h3>
             <p class="stay-dates"></p>
@@ -782,7 +839,7 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
           </div>
         </article>
         <article class="stay-property" data-result-villa="two">
-          <img src="assets/villa-2-illuminated-dining-terrace.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
+          <img src="assets/ANTIPARELIA_Golden_Hour_01_4K.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
           <div class="stay-property-content">
             <h3>Villa 2</h3>
             <p class="stay-dates"></p>
@@ -790,7 +847,7 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
           </div>
         </article>
         <article class="stay-property" data-result-villa="three">
-          <img src="assets/villa-3-swimming-pool-at-sunset.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
+          <img src="assets/IMG_8989_4K.webp" alt="" width="720" height="690" loading="lazy" decoding="async">
           <div class="stay-property-content">
             <h3>Villa 3</h3>
             <p class="stay-dates"></p>
@@ -818,11 +875,17 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
         <p class="property-description">Designed for long days outdoors, Villa 1 takes its cue from the clean lines of Cycladic architecture. Shaded seating offers a cool spot between swims, with open sky overhead. Bring your coffee outside in the morning, then come back with a book when the midday sun is high. The pleasure of the layout is how easily everyone can spend time together while doing their own thing. One person can slip into the pool while another finishes a chapter in the shade, close enough to carry on a conversation across the water.</p>
       </section>
       <section class="property-gallery" aria-label="Property photos">
-<figure><img src="assets/villa-1-sunlit-pool-terrace.webp" alt="Sunlit pool terrace" loading="lazy" decoding="async"><figcaption>Sunlit pool terrace</figcaption></figure>
-<figure><img src="assets/villa-1-living-room-overlooking-the-pool.webp" alt="Living room overlooking the pool" loading="lazy" decoding="async"><figcaption>Living room overlooking the pool</figcaption></figure>
-<figure><img src="assets/villa-1-poolside-bedroom.webp" alt="Poolside bedroom" loading="lazy" decoding="async"><figcaption>Poolside bedroom</figcaption></figure>
-<figure><img src="assets/villa-1-walk-in-shower.webp" alt="Walk-in shower" loading="lazy" decoding="async"><figcaption>Walk-in shower</figcaption></figure>
-<figure><img src="assets/villa-1-living-room-media-wall.webp" alt="Living room media wall" loading="lazy" decoding="async"><figcaption>Living room media wall</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_04.webp" alt="Dining area, kitchen and loft beside the pool" loading="lazy" decoding="async"><figcaption>Dining area, kitchen and loft beside the pool</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_03.webp" alt="Living area opening onto the terrace" loading="lazy" decoding="async"><figcaption>Living area opening onto the terrace</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_05.webp" alt="Dining area and terrace doors" loading="lazy" decoding="async"><figcaption>Dining area and terrace doors</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_02.webp" alt="Bedroom with garden outlook" loading="lazy" decoding="async"><figcaption>Bedroom with garden outlook</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_08.webp" alt="Bedroom and terrace access" loading="lazy" decoding="async"><figcaption>Bedroom and terrace access</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_06.webp" alt="Bedroom with soft lighting" loading="lazy" decoding="async"><figcaption>Bedroom with soft lighting</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_09.webp" alt="Bedroom from the opposite side" loading="lazy" decoding="async"><figcaption>Bedroom from the opposite side</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_01.webp" alt="Bedroom seating and sculptural mirror" loading="lazy" decoding="async"><figcaption>Bedroom seating and sculptural mirror</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_07.webp" alt="Bathroom with sculptural mirror" loading="lazy" decoding="async"><figcaption>Bathroom with sculptural mirror</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_9029_4K.webp" alt="Villa exterior and pool in the evening light" loading="lazy" decoding="async"><figcaption>Villa exterior and pool in the evening light</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_9031_4K.webp" alt="Pool and open terrace from another angle" loading="lazy" decoding="async"><figcaption>Pool and open terrace from another angle</figcaption></figure>
 </section>
     </div>
 <section class="stay-planner"><div class="reservation"><h2>Your stay</h2><div class="villa-dates"><label>Check-in<input type="date" data-start></label><label>Check-out<input type="date" data-end></label></div><div class="villa-dates party"><label>Adults<input type="number" min="1"></label><label>Children<input type="number" min="0"></label></div><button class="review-stay">Proceed to payment</button><p role="status" class="review-note"></p></div><div class="planner-calendar"><header><button class="prev" aria-label="Previous month">‹</button><h2>Stay dates</h2><button class="next" aria-label="Next month">›</button></header><label class="month-jump">Jump to month <input type="month" aria-label="Jump to month"></label><div class="edit-dates"><button type="button" data-edit-start>Edit check-in</button><button type="button" data-edit-end>Edit check-out</button></div><div class="months"></div><button class="reset-range">Clear dates</button></div></section><section class="villa-notes"><h2>Things to know</h2><div><details><summary>Arrival & departure</summary><p>Confirm arrival and departure times with the villa host.</p></details><details><summary>House rules</summary><p>Ask the host about visitors, pets and quiet hours before booking.</p></details><details><summary>Safety & accessibility</summary><p>Contact the host for villa-specific safety equipment and access details.</p></details><details><summary>Cancellation terms</summary><p>Request the cancellation and refund terms with your rate quote.</p></details></div></section></div></main>
@@ -842,11 +905,15 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
         <p class="property-description">Villa 2 is designed around the terrace and the changing light on the hillside. In the late afternoon, the stone takes on a warmer colour as the sun drops. It’s a good place to settle in for the evening, share something to eat and linger over the last glass. If you’re cooking at the villa, take dinner outside just before sunset. From the same seat you can see the last light catch the rough edges of the stone, then fade until the outline of the hill is all that stands out against the sky.</p>
       </section>
       <section class="property-gallery" aria-label="Property photos">
-<figure><img src="assets/villa-2-illuminated-dining-terrace.webp" alt="Illuminated dining terrace" loading="lazy" decoding="async"><figcaption>Illuminated dining terrace</figcaption></figure>
-<figure><img src="assets/villa-2-covered-outdoor-kitchen.webp" alt="Covered outdoor kitchen" loading="lazy" decoding="async"><figcaption>Covered outdoor kitchen</figcaption></figure>
-<figure><img src="assets/villa-2-timber-lounge.webp" alt="Timber lounge" loading="lazy" decoding="async"><figcaption>Timber lounge</figcaption></figure>
-<figure><img src="assets/villa-2-kitchen-and-dining-room.webp" alt="Kitchen and dining room" loading="lazy" decoding="async"><figcaption>Kitchen and dining room</figcaption></figure>
-<figure><img src="assets/villa-2-terrace-at-golden-hour.webp" alt="Terrace at golden hour" loading="lazy" decoding="async"><figcaption>Terrace at golden hour</figcaption></figure>
+<figure><img src="assets/IMG_9003_4K.webp" alt="Dining area, kitchen and loft" loading="lazy" decoding="async"><figcaption>Dining area, kitchen and loft</figcaption></figure>
+<figure><img src="assets/IMG_9004_4K.webp" alt="Living area and kitchen from another angle" loading="lazy" decoding="async"><figcaption>Living area and kitchen from another angle</figcaption></figure>
+<figure><img src="assets/IMG_9006_4K.webp" alt="Bedroom with built-in storage" loading="lazy" decoding="async"><figcaption>Bedroom with built-in storage</figcaption></figure>
+<figure><img src="assets/IMG_9007_4K.webp" alt="Bedroom from another angle" loading="lazy" decoding="async"><figcaption>Bedroom from another angle</figcaption></figure>
+<figure><img src="assets/IMG_9009_4K.webp" alt="Second bedroom" loading="lazy" decoding="async"><figcaption>Second bedroom</figcaption></figure>
+<figure><img src="assets/IMG_9012_4K.webp" alt="Second bedroom and terrace doors" loading="lazy" decoding="async"><figcaption>Second bedroom and terrace doors</figcaption></figure>
+<figure><img src="assets/IMG_9008_4K.webp" alt="Bathroom and walk-in shower" loading="lazy" decoding="async"><figcaption>Bathroom and walk-in shower</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_Golden_Hour_01_4K.webp" alt="Pool and shaded terrace at golden hour" loading="lazy" decoding="async"><figcaption>Pool and shaded terrace at golden hour</figcaption></figure>
+<figure><img src="assets/ANTIPARELIA_Golden_Hour_02_4K.webp" alt="Villa exterior and pool at sunset" loading="lazy" decoding="async"><figcaption>Villa exterior and pool at sunset</figcaption></figure>
 </section>
     </div>
 <section class="stay-planner"><div class="reservation"><h2>Your stay</h2><div class="villa-dates"><label>Check-in<input type="date" data-start></label><label>Check-out<input type="date" data-end></label></div><div class="villa-dates party"><label>Adults<input type="number" min="1"></label><label>Children<input type="number" min="0"></label></div><button class="review-stay">Proceed to payment</button><p role="status" class="review-note"></p></div><div class="planner-calendar"><header><button class="prev" aria-label="Previous month">‹</button><h2>Stay dates</h2><button class="next" aria-label="Next month">›</button></header><label class="month-jump">Jump to month <input type="month" aria-label="Jump to month"></label><div class="edit-dates"><button type="button" data-edit-start>Edit check-in</button><button type="button" data-edit-end>Edit check-out</button></div><div class="months"></div><button class="reset-range">Clear dates</button></div></section><section class="villa-notes"><h2>Things to know</h2><div><details><summary>Arrival & departure</summary><p>Confirm arrival and departure times with the villa host.</p></details><details><summary>House rules</summary><p>Ask the host about visitors, pets and quiet hours before booking.</p></details><details><summary>Safety & accessibility</summary><p>Contact the host for villa-specific safety equipment and access details.</p></details><details><summary>Cancellation terms</summary><p>Request the cancellation and refund terms with your rate quote.</p></details></div></section></div></main>
@@ -866,12 +933,16 @@ body :is(h1,h2,h3,h4,h5,h6,#month),body .site-brand{
         <p class="property-description">Villa 3 is designed to keep the Parian landscape in view. Rocky slopes rise beyond the pool, softened here and there by Mediterranean greenery. Take an early swim while the hills are still in shade, or spend the afternoon by the water watching the light move across the rocks. From the water, the blue of the pool picks up the silvery greens and warm greys of the hillside. Come back to the same spot later in the day and different details come into focus, from a pale patch of exposed rock to the darker folds between slopes.</p>
       </section>
       <section class="property-gallery" aria-label="Property photos">
-<figure><img src="assets/villa-3-swimming-pool-at-sunset.webp" alt="Swimming pool at sunset" loading="lazy" decoding="async"><figcaption>Swimming pool at sunset</figcaption></figure>
-<figure><img src="assets/villa-3-twilight-pool-terrace.webp" alt="Twilight pool terrace" loading="lazy" decoding="async"><figcaption>Twilight pool terrace</figcaption></figure>
-<figure><img src="assets/villa-3-pool-after-dark.webp" alt="Pool after dark" loading="lazy" decoding="async"><figcaption>Pool after dark</figcaption></figure>
-<figure><img src="assets/villa-3-bedroom-with-illuminated-headboard.webp" alt="Bedroom with illuminated headboard" loading="lazy" decoding="async"><figcaption>Bedroom with illuminated headboard</figcaption></figure>
-<figure><img src="assets/villa-3-laundry-and-vanity.webp" alt="Laundry and vanity" loading="lazy" decoding="async"><figcaption>Laundry and vanity</figcaption></figure>
-<figure><img src="assets/villa-3-shaded-courtyard.jpg" alt="Shaded courtyard" loading="lazy" decoding="async"><figcaption>Shaded courtyard</figcaption></figure>
+<figure><img src="assets/IMG_9022_4K.webp" alt="Kitchen and dining room" loading="lazy" decoding="async"><figcaption>Kitchen and dining room</figcaption></figure>
+<figure><img src="assets/IMG_9023_4K.webp" alt="Kitchen and dining room from another angle" loading="lazy" decoding="async"><figcaption>Kitchen and dining room from another angle</figcaption></figure>
+<figure><img src="assets/IMG_9021_4K.webp" alt="Living room and terrace access" loading="lazy" decoding="async"><figcaption>Living room and terrace access</figcaption></figure>
+<figure><img src="assets/IMG_9017_4K.webp" alt="Bedroom with garden outlook" loading="lazy" decoding="async"><figcaption>Bedroom with garden outlook</figcaption></figure>
+<figure><img src="assets/IMG_9020_4K.webp" alt="Bedroom with grey linen" loading="lazy" decoding="async"><figcaption>Bedroom with grey linen</figcaption></figure>
+<figure><img src="assets/IMG_9024_4K.webp" alt="Bedroom from another angle" loading="lazy" decoding="async"><figcaption>Bedroom from another angle</figcaption></figure>
+<figure><img src="assets/IMG_9018_4K.webp" alt="Bathroom and walk-in shower" loading="lazy" decoding="async"><figcaption>Bathroom and walk-in shower</figcaption></figure>
+<figure><img src="assets/IMG_9019_4K.webp" alt="Bathroom from another angle" loading="lazy" decoding="async"><figcaption>Bathroom from another angle</figcaption></figure>
+<figure><img src="assets/IMG_8989_4K.webp" alt="Villa exterior, terrace and pool" loading="lazy" decoding="async"><figcaption>Villa exterior, terrace and pool</figcaption></figure>
+<figure><img src="assets/IMG_9025_4K.webp" alt="Villa exterior and pool from another angle" loading="lazy" decoding="async"><figcaption>Villa exterior and pool from another angle</figcaption></figure>
 </section>
     </div>
 <section class="stay-planner"><div class="reservation"><h2>Your stay</h2><div class="villa-dates"><label>Check-in<input type="date" data-start></label><label>Check-out<input type="date" data-end></label></div><div class="villa-dates party"><label>Adults<input type="number" min="1"></label><label>Children<input type="number" min="0"></label></div><button class="review-stay">Proceed to payment</button><p role="status" class="review-note"></p></div><div class="planner-calendar"><header><button class="prev" aria-label="Previous month">‹</button><h2>Stay dates</h2><button class="next" aria-label="Next month">›</button></header><label class="month-jump">Jump to month <input type="month" aria-label="Jump to month"></label><div class="edit-dates"><button type="button" data-edit-start>Edit check-in</button><button type="button" data-edit-end>Edit check-out</button></div><div class="months"></div><button class="reset-range">Clear dates</button></div></section><section class="villa-notes"><h2>Things to know</h2><div><details><summary>Arrival & departure</summary><p>Confirm arrival and departure times with the villa host.</p></details><details><summary>House rules</summary><p>Ask the host about visitors, pets and quiet hours before booking.</p></details><details><summary>Safety & accessibility</summary><p>Contact the host for villa-specific safety equipment and access details.</p></details><details><summary>Cancellation terms</summary><p>Request the cancellation and refund terms with your rate quote.</p></details></div></section></div></main>
@@ -1394,37 +1465,38 @@ reviewList.addEventListener('wheel', event => {
 }, {passive:false});
 
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-function loopCards(rail) {
-  let playing = !motionPreference.matches, visible = false, frame = 0, previousTime = 0, carry = 0;
-  function cycleWidth() {
-    return rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+let reviewDrag = null;
+reviewList.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  reviewDrag = {id:event.pointerId, x:event.clientX, left:reviewList.scrollLeft, moved:false};
+  reviewList.setPointerCapture(event.pointerId);
+});
+reviewList.addEventListener('pointermove', event => {
+  if (!reviewDrag || event.pointerId !== reviewDrag.id) return;
+  const distance = event.clientX - reviewDrag.x;
+  if (Math.abs(distance) > 4) {
+    reviewDrag.moved = true;
+    reviewList.classList.add('is-dragging');
   }
-  function animateRail(time) {
-    frame = 0;
-    if (!playing || !visible || document.hidden) return;
-    const distance = carry + Math.min(time - (previousTime || time), 64) * .038;
-    previousTime = time;
-    const pixels = Math.floor(distance);
-    carry = distance - pixels;
-    rail.scrollLeft += pixels;
-    const width = cycleWidth();
-    while (width > 0 && rail.scrollLeft >= width) {
-      const remaining = rail.scrollLeft - width;
-      rail.append(rail.firstElementChild);
-      rail.scrollLeft = remaining;
-    }
-    frame = requestAnimationFrame(animateRail);
+  if (reviewDrag.moved) {
+    event.preventDefault();
+    reviewList.scrollLeft = reviewDrag.left - distance;
   }
-  function updateMotion(){
-    cancelAnimationFrame(frame);
-    previousTime = 0;
-    if(playing && visible && !document.hidden) frame = requestAnimationFrame(animateRail);
-  }
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updateMotion();}).observe(rail);
-  document.addEventListener('visibilitychange',updateMotion);
-  motionPreference.addEventListener('change',()=>{playing=!motionPreference.matches;updateMotion();});
-  updateMotion();
+});
+function stopReviewDrag(event) {
+  if (!reviewDrag || event.pointerId !== reviewDrag.id) return;
+  if (reviewList.hasPointerCapture(event.pointerId)) reviewList.releasePointerCapture(event.pointerId);
+  reviewDrag = null;
+  reviewList.classList.remove('is-dragging');
 }
+reviewList.addEventListener('pointerup', stopReviewDrag);
+reviewList.addEventListener('pointercancel', stopReviewDrag);
+reviewList.addEventListener('dragstart', event => event.preventDefault());
+reviewList.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  reviewList.scrollBy({left:(event.key === 'ArrowRight' ? 1 : -1) * (reviewList.firstElementChild.offsetWidth + 14),behavior:motionPreference.matches ? 'instant' : 'smooth'});
+});
 const villasRail = document.querySelector('#villa-carousel');
 const villaSlides = [...villasRail.querySelectorAll('.villa-card')];
 function slideOffset(card) {
@@ -1446,7 +1518,6 @@ villasRail.addEventListener('keydown', event => {
   const index = villaSlides.indexOf(closest) + (event.key === 'ArrowLeft' ? -1 : 1);
   if (villaSlides[index]) revealSlide(villaSlides[index]);
 });
-loopCards(reviewList);
 
 if (!motionPreference.matches && Element.prototype.animate) {
   document.querySelectorAll('#home-filters').forEach((el,i)=>
